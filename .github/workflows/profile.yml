@@ -1,0 +1,46 @@
+name: Update profile art
+
+on:
+  schedule:
+    - cron: "40 20 * * *" # 02:10 IST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["assets/city.json", "scripts/sky.py", ".github/workflows/profile.yml"]
+
+permissions:
+  contents: write
+
+concurrency: profile-art
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - name: Build the city
+        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: assets/city.json
+
+      - name: Add the sky
+        run: python3 scripts/sky.py
+
+      - name: Release the snake
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            profile-3d-contrib/snake-night.svg?color_snake=#5ef1d0&color_dots=#1a2036,#5c4520,#97691f,#d6962c,#ffd166
+            profile-3d-contrib/snake-day.svg?color_snake=#0f766e&color_dots=#e6ebf0,#f7d9b8,#f0b27a,#e08142,#b9501f
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile-3d-contrib
+          git diff --cached --quiet || { git commit -m "Update profile art"; git push; }
