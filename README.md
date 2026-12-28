@@ -1,11 +1,22 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-night.svg">
-  <img src="assets/banner-day.svg" width="100%" alt="Shailesh Kharat. I build web and mobile products with PHP and Flutter.">
+  <img src="assets/banner-day.svg" width="100%" alt="Shailesh Kharat. Full-stack developer. Web, mobile, desktop and AI.">
 </picture>
 
 <p align="center">
   Founder and MD at <a href="https://mavericinfotech.in"><b>Maveric InfoTech</b></a> · CTO at Asawari Art Industries · Pandharpur, India
 </p>
+
+### Whatever it runs on, I build it
+
+| | Built with | See it in |
+| :-- | :-- | :-- |
+| **Web and SaaS** | TypeScript, React, Node, Fastify, PostgreSQL | [whatsapp_chatbot](https://github.com/imshailesh593/whatsapp_chatbot) |
+| **Business platforms** | PHP, Laravel, Filament | [GaneshPandal](https://github.com/imshailesh593/GaneshPandal) |
+| **Mobile** | Flutter, Dart, Firebase | [localapex_flutter](https://github.com/imshailesh593/localapex_flutter) |
+| **Desktop** | C#, WinUI 3, browser extensions | [HyperFetchPro](https://github.com/imshailesh593/HyperFetchPro) |
+| **AI and vision** | Python, OpenCV, Claude, Gemini | [OMR_utility](https://github.com/imshailesh593/OMR_utility) |
+| **Search and SEO tools** | JavaScript, Playwright, Search Console, GA4 | [SignalStackEnterprise](https://github.com/imshailesh593/SignalStackEnterprise) |
 
 ### My year in code, as a city
 
