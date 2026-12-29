@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["assets/city.json", "scripts/sky.py", ".github/workflows/profile.yml"]
+    paths: ["assets/city.json", "scripts/compose.py", ".github/workflows/profile.yml"]
 
 permissions:
   contents: write
@@ -27,16 +27,15 @@ jobs:
           USERNAME: ${{ github.repository_owner }}
           SETTING_JSON: assets/city.json
 
-      - name: Add the sky
-        run: python3 scripts/sky.py
-
       - name: Release the snake
         uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            profile-3d-contrib/snake-night.svg?color_snake=#5ef1d0&color_dots=#1a2036,#5c4520,#97691f,#d6962c,#ffd166
-            profile-3d-contrib/snake-day.svg?color_snake=#0f766e&color_dots=#e6ebf0,#f7d9b8,#f0b27a,#e08142,#b9501f
+            profile-3d-contrib/snake-raw.svg
+
+      - name: Compose the artwork
+        run: python3 scripts/compose.py
 
       - name: Commit
         run: |
