@@ -3,6 +3,7 @@
 in:  profile-3d-contrib/city-raw.svg, snake-raw.svg
 out: profile-3d-contrib/hero-{night,day}.svg, trail-{night,day}.svg
      assets/card-*-{night,day}.svg  (with --cards)
+     DIR/*-{night,day}.svg  (with --banners DIR)
 """
 import base64
 import math
@@ -172,7 +173,7 @@ def trail(t, raw):
             f'<svg x="30" y="30" width="1220" height="204" viewBox="-6 -20 860 143">{inner}</svg></svg>')
 
 
-def cards(t):
+def cards(t, wide=False):
     A, I, S, F = t["accent"], t["ink"], t["sub"], t["faint"]
     rng = random.Random(7)
 
@@ -233,6 +234,17 @@ def cards(t):
            '.reveal{animation:rev 5s cubic-bezier(.16,1,.3,1) infinite}@keyframes rev{0%,12%{opacity:0}34%,92%{opacity:1}100%{opacity:0}}'
            '.spin{animation:spin linear infinite}@keyframes spin{to{transform:rotate(360deg)}}' + CALM)
     for key, (title, line, stack, art) in items.items():
+        if wide:
+            yield key, (
+                f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 300" role="img" aria-label="{title}. {line}. {stack}.">'
+                f'<style>{BASE_CSS}{css}</style><defs><linearGradient id="bg" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="{t["bg"][0]}"/><stop offset="1" stop-color="{t["bg"][1]}"/></linearGradient>'
+                '<clipPath id="k"><rect width="620" height="301"/></clipPath></defs>'
+                f'<rect x=".75" y=".75" width="1278.5" height="298.5" rx="28" fill="url(#bg)" stroke="{t["edge"]}" stroke-width="1.5"/>'
+                f'<g transform="translate(706 34) scale(.88)" clip-path="url(#k)">{art}</g>'
+                f'<text x="54" y="142" font-size="70" font-weight="600" letter-spacing="-2.8" fill="{I}">{title}</text>'
+                f'<text x="57" y="192" font-size="29" fill="{S}">{line}</text>'
+                f'<text x="57" y="236" font-size="25" fill="{A}">{stack}</text></svg>')
+            continue
         yield key, (
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 400" role="img" aria-label="{title}. {line}. {stack}.">'
             f'<style>{BASE_CSS}{css}</style><defs><linearGradient id="bg" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="{t["bg"][0]}"/><stop offset="1" stop-color="{t["bg"][1]}"/></linearGradient>'
@@ -250,6 +262,11 @@ if __name__ == "__main__":
         for theme in (NIGHT, DAY):
             for key, svg in cards(theme):
                 Path(f"assets/card-{key}-{theme['name']}.svg").write_text(svg)
+    elif "--banners" in sys.argv:  # wide versions for the project READMEs
+        dest = Path(sys.argv[sys.argv.index("--banners") + 1])
+        for theme in (NIGHT, DAY):
+            for key, svg in cards(theme, wide=True):
+                (dest / f"{key}-{theme['name']}.svg").write_text(svg)
     else:
         raw = (OUT / "city-raw.svg").read_text()
         total = f'{int(re.search(r">([\d,]+)</text><text[^>]*>contributions<", raw)[1].replace(",", "")):,}'
